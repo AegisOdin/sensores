@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permisos para geolocalización -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- El acelerómetro no requiere permisos, pero algunos sensores pueden necesitar
+         el permiso de alta frecuencia de muestreo -->
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Sensores">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Sensores">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".SensorListActivity"
+            android:exported="false"
+            android:label="Lista de Sensores"
+            android:theme="@style/Theme.Sensores"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".AccelerometerActivity"
+            android:exported="false"
+            android:label="Acelerómetro"
+            android:theme="@style/Theme.Sensores"
+            android:parentActivityName=".MainActivity" />
+        <activity
+            android:name=".GeoLocationActivity"
+            android:exported="false"
+            android:label="Geolocalización"
+            android:theme="@style/Theme.Sensores"
+            android:parentActivityName=".MainActivity" />
+    </application>
+
+</manifest>
